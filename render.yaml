@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: openchamber
+    runtime: docker
+    plan: starter
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeploy: true
+
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: OPENCHAMBER_HOST
+        value: "0.0.0.0"
+      - key: OPENCHAMBER_PORT
+        value: "10000"
+      - key: OPENCHAMBER_UI_PASSWORD
+        generateValue: true
+      - key: OPENCODE_JWT_SECRET
+        generateValue: true
+
+    disk:
+      name: openchamber-data
+      mountPath: /var/data
+      sizeGB: 10
